@@ -74,21 +74,24 @@ def downloadPage (usernumber, username, pagenumber, forceFlag):
         subNumber = img['data-details'][13:]
 
         userCard = subSoup.find(attrs={'class':'col-lg-2'}).find(attrs={'class':'card-body'})
-        ind = str(userCard.contents).find("Content Level: ")
-        rating = str(userCard.contents)[ind+15]
+        i = str(userCard.contents).find("Content Level: ")
+        rating = str(userCard.contents)[i+15]
 
         subImg = subSoup.find(id="submissionImage").get('src')
-        ind = str(subImg).find(subNumber)
-        filename = str(subImg)[ind+len(subNumber)+1:]
+        i = str(subImg).find(subNumber)
+        filename = str(subImg)[i+len(subNumber)+1:]
         #print("Downloading submission: " + subNumber + '_' + filename)
 
         saveLocationFolder = 'archive/' + username + '/img/'
+        imageLoc = "img/"
         if (rating[0] == 'E'):
-            saveLocationFolder = saveLocationFolder + 'explicit/'
-        saveLocation = saveLocationFolder + subNumber + '_' + filename
+            imageLoc = imageLoc + 'explicit/'
+        imageLoc = imageLoc + subNumber + '_' + filename
+        saveLocation = 'archive/' + username + '/' + imageLoc
+        imageLoc = '../' + imageLoc
 
         print("File: " + subNumber + '_' + filename)
-
+        
         # This script runs newest submission to oldest.
         # I'm going to assume that if you hit a repeat file,
         # you have them all and we're not going to waste our time with the rest.
@@ -104,6 +107,12 @@ def downloadPage (usernumber, username, pagenumber, forceFlag):
             imageFile = open(saveLocation, 'wb')
             imageFile.write(imgData)
             imageFile.close()
+
+            #create relative link version
+            subSoup.find(id="submissionImage")["src"] = imageLoc
+            with open('archive/' + username + '/files/' + subNumber+".html", "wb") as outfp:
+                outfp.write(subSoup.prettify("utf-8"))
+            outfp.close()
 
 def main():
     forceFlag = 0

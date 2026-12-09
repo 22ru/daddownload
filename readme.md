@@ -1,7 +1,7 @@
 A DAD gallery downloader script
 by hat
 dedicated to ulala9
-Last updated: May 7, 2026
+Last updated: December 7, 2026
 
 Please use this tool responsibly. The images you download are not public domain. If you do not have permission to reupload, do not reupload. This is for your personal archive only.
 
