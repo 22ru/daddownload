@@ -1,5 +1,74 @@
-img {
+body {
+    background-color: #eeeeee;
+}
+
+.card, .subThumb {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 4px;
+    border-color: #dfdfdf;
+}
+
+.subContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content:left;
+    flex-wrap: wrap;
+}
+
+.subLink {
+    margin: 0.5rem;
+}
+
+.subThumb {
     width: 300px;
     height: 300px;
     object-fit: cover;
+}
+
+.explicit {
+    filter: blur(3px);
+}
+
+.col-lg-2 {
+    max-width: 83.33333333%;
+}
+
+.card {
+    margin: 0.5rem;
+    background-color: #ffffff;
+}
+
+.col-lg-2 .card-header {
+    padding: 0.5rem;
+    size: large;
+    background-color: #f7f7f7;
+}
+
+.col-lg-2 .card-body {
+    padding: 0;
+    background-color: #ffffff;
+}
+
+.col-lg-10 {
+    flex: 0 0 83.33333333%;
+    max-width: 83.33333333%;
+}
+
+.col-lg-10 .card {
+    background-color: #ffffff;
+}
+
+.comment-card .card-header {
+    padding: 0.5rem;
+    background-color: #f7f7f7;
+}
+
+.comment-card .card-body {
+    padding: 0.5rem;
+    background-color: #ffffff;
+}
+
+p {
+    margin: 0;
 }
