@@ -2,6 +2,10 @@ body {
     background-color: #eeeeee;
 }
 
+h1 {
+    margin:.5rem;
+}
+
 .card, .subThumb {
     border-width: 1px;
     border-style: solid;
@@ -18,6 +22,10 @@ body {
 
 .subLink {
     margin: 0.5rem;
+}
+
+.subThumb:hover {
+    border-color: #414141;
 }
 
 .subThumb {
@@ -69,6 +77,6 @@ body {
     background-color: #ffffff;
 }
 
-p {
+.comment-card .card-body p {
     margin: 0;
 }
